@@ -1,0 +1,64 @@
+@use "mixins" as *;
+@use "functions" as *;
+
+.container {
+  width: 100%;
+  max-width: rem(1220);
+  margin-inline: auto;
+  padding-inline: rem(20);
+}
+
+.section {
+  padding-block: rem(64);
+}
+
+.section-header {
+  display: flex;
+  flex-direction: column;
+  gap: rem(16);
+  margin-bottom: rem(34);
+
+  @include respond(md) {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+}
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: rem(24);
+
+  @include respond(sm) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @include respond(lg) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: rem(20);
+
+  @include respond(md) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.grid-4 {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: rem(20);
+
+  @include respond(sm) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @include respond(lg) {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}

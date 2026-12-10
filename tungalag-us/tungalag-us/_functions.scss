@@ -1,0 +1,14 @@
+@use "sass:math";
+@use "sass:color";
+
+@function rem($px) {
+  @return math.div($px, 16) * 1rem;
+}
+
+@function tint($color, $percent) {
+  @return color.mix(#ffffff, $color, $percent);
+}
+
+@function shade($color, $percent) {
+  @return color.mix(#000000, $color, $percent);
+}

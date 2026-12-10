@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="mn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ТУНГАЛАГ УС — Цэвэр Байгалийн Усны Хүргэлт ба Худалдаа</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Mongolian:wght@400;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a href="#" class="brand">
+        <span class="brand__badge" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path>
+          </svg>
+        </span>
+        <span>
+          <span class="brand__title block">ТУНГАЛАГ УС</span>
+          <span class="brand__sub block">Цэвэр Байгалийн Ус</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Үндсэн цэс">
+        <a href="#products">Бүтээгдэхүүн</a>
+        <a href="#packing">Яагаад шигтээ вэ?</a>
+        <a href="#delivery">Хүргэлт</a>
+        <a href="#contact">Санал хүсэлт</a>
+      </nav>
+
+      <div class="header-actions">
+        <button id="themeToggleBtn" type="button" class="btn btn--icon" aria-label="Горим солих">
+          <span id="themeIcon">🌙</span>
+        </button>
+
+        <!-- Guest Auth Buttons -->
+        <div id="guestAuthActions" style="display:flex;align-items:center;gap:6px;">
+          <button id="openLoginModalBtn" type="button" class="btn btn--secondary">Нэвтрэх</button>
+          <button id="openRegisterModalBtn" type="button" class="btn btn--secondary">Бүртгүүлэх</button>
+        </div>
+
+        <!-- Logged-In User Badge & Logout -->
+        <div id="loggedUserActions" style="display:none;align-items:center;gap:6px;">
+          <span id="headerUserBadge" class="user-pill">👤 Хэрэглэгч</span>
+          <button id="userLogoutBtn" type="button" class="btn btn--secondary" style="padding:8px 12px;font-size:13px;">Гарах</button>
+        </div>
+
+        <button id="openCartBtn" type="button" class="btn btn--primary">
+          <span>Сагс</span>
+          <span id="cartCount" style="background:rgba(255,255,255,0.22);padding:2px 8px;border-radius:999px;font-size:12px;">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero__grid">
+        <div>
+          <span class="hero__pill">✦ Шинэ Загвар · 7 Шаттай Гүн Шүүлтүүр</span>
+          <h1 class="hero__title">Байгалийн цэвэр ус — шууд танай хаалганд</h1>
+          <p class="hero__desc">
+            Эрдэст тэнцвэртэй цэвэр ус, шигтээ багц, pH 8.5 шүлтлэг болон шилэн савлагаатай усыг Улаанбаатар хотын дүүргүүдэд тогтмол цагийн хуваариар хүргэнэ.
+          </p>
+          <div style="display:flex;flex-wrap:wrap;gap:10px;">
+            <a href="#products" class="btn btn--primary" style="text-decoration:none;">Бүтээгдэхүүн үзэх</a>
+            <button type="button" class="btn btn--secondary" onclick="addToCart('water-19l')">19 л ус захиалах</button>
+          </div>
+
+          <div class="hero__stats">
+            <div>
+              <div class="stat-box__val">pH 7.4–8.5</div>
+              <div class="stat-box__lbl">Тэнцвэртэй үзүүлэлт</div>
+            </div>
+            <div>
+              <div class="stat-box__val">7 шат</div>
+              <div class="stat-box__lbl">Гүн шүүлтүүрийн систем</div>
+            </div>
+            <div>
+              <div class="stat-box__val">6 дүүрэг</div>
+              <div class="stat-box__lbl">Тогтмол цагийн хүргэлт</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-card">
+          <div id="heroArtBox" class="hero-card__art"></div>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px;">
+            <div>
+              <div style="font-weight:700;font-size:15px;">19 л Савтай Цэвэр Ус</div>
+              <div style="color:var(--muted);font-size:12px;">Дахин ашиглах баталгаат савлагаа</div>
+            </div>
+            <span style="font-weight:800;font-size:18px;color:var(--primary);">7,500₮</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="products" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 style="margin:0 0 6px;font-size:28px;font-weight:800;">Цэвэр усны нэр төрөл</h2>
+            <p style="margin:0;color:var(--muted);font-size:14px;">Ангиллаар шүүж сонгоод сагсанд нэмнэ үү.</p>
+          </div>
+          <div class="filter-bar" role="tablist" aria-label="Бүтээгдэхүүний ангилал">
+            <button type="button" class="filter-tab is-active" data-category="all">Бүгд</button>
+            <button type="button" class="filter-tab" data-category="19l">19л Хүргэлт</button>
+            <button type="button" class="filter-tab" data-category="bottled">Савласан ус</button>
+            <button type="button" class="filter-tab" data-category="alkaline">Шүлтлэг</button>
+            <button type="button" class="filter-tab" data-category="bundle">Багц</button>
+          </div>
+        </div>
+
+        <div id="productGrid" class="grid-3"></div>
+      </div>
+    </section>
+
+    <section id="packing" class="section" style="background-color:color-mix(in srgb, var(--surface) 55%, var(--bg));border-top:1px solid var(--border);border-bottom:1px solid var(--border);">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="product-card__badge">Савлагааны стандарт</span>
+            <h2 style="margin:0 0 6px;font-size:28px;font-weight:800;">Яагаад шигтээ / нягт савладаг вэ?</h2>
+            <p style="margin:0;color:var(--muted);font-size:14px;">Тээвэрлэлт, хадгалалт болон хүргэлтийн чанарыг хамгаалах үндсэн шалтгаанууд.</p>
+          </div>
+        </div>
+        <div id="packingReasonsGrid" class="grid-4"></div>
+      </div>
+    </section>
+
+    <section id="delivery" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 style="margin:0 0 6px;font-size:28px;font-weight:800;">Хүргэлтийн нөхцөл ба цагийн хуваарь</h2>
+            <p style="margin:0;color:var(--muted);font-size:14px;">Сагсны хэсэгт дүүргээ сонгоход хүргэлтийн төлбөр автоматаар бодогдоно.</p>
+          </div>
+        </div>
+        <div class="grid-3">
+          <article class="info-card">
+            <h3>Сүхбаатар, Чингэлтэй</h3>
+            <p>Хүргэлтийн төлбөр: <strong>3,000₮</strong>. Өглөө ба өдрийн ээлжээр тогтмол хүргэнэ.</p>
+          </article>
+          <article class="info-card">
+            <h3>Баянгол, Баянзүрх, Хан-Уул</h3>
+            <p>Хүргэлтийн төлбөр: <strong>3,500₮ – 4,000₮</strong>. Оффис болон орон сууцны хороололд хүргэлттэй.</p>
+          </article>
+          <article class="info-card">
+            <h3>Сонгинохайрхан</h3>
+            <p>Хүргэлтийн төлбөр: <strong>4,500₮</strong>. Захиалгын цагийн интервалын дагуу хуваарилна.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="section" style="padding-top:0;">
+      <div class="container">
+        <div class="form-box" style="max-width:680px;margin-inline:auto;">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:6px;">
+            <h2 style="margin:0;font-size:24px;font-weight:800;">Санал хүсэлт илгээх</h2>
+            <span id="contactAuthStatusBadge" class="product-card__badge" style="margin:0;">Зөвхөн нэвтэрсэн хэрэглэгч</span>
+          </div>
+          <p style="margin:0 0 18px;color:var(--muted);font-size:14px;">
+            Үйлчилгээний чанар, хүргэлтийн талаарх санал хүсэлтээ илгээхийн тулд системд бүртгүүлж нэвтэрсэн байх шаардлагатай.
+          </p>
+
+          <!-- Locked state when user is NOT logged in -->
+          <div id="inquiryLockedNotice" class="auth-lock-box">
+            <div style="font-weight:700;font-size:15px;margin-bottom:4px;">🔒 Санал өгөхийн тулд заавал нэвтэрнэ үү</div>
+            <p style="margin:0 0 12px;font-size:13px;color:var(--muted);">
+              Бүртгэлтэй хэрэглэгч нэвтэрсний дараа санал хүсэлт илгээх хэсэг автоматаар нээгдэнэ.
+            </p>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button id="lockedLoginBtn" type="button" class="btn btn--primary">Нэвтрэх</button>
+              <button id="lockedRegisterBtn" type="button" class="btn btn--secondary">Шинээр бүртгүүлэх</button>
+            </div>
+          </div>
+
+          <!-- Unlocked form when user IS logged in -->
+          <form id="inquiryForm" style="display:none;">
+            <div class="grid-2">
+              <div class="form-field">
+                <label for="inqName">Нэр</label>
+                <input id="inqName" type="text" placeholder="Таны нэр" readonly required />
+              </div>
+              <div class="form-field">
+                <label for="inqPhone">Утасны дугаар</label>
+                <input id="inqPhone" type="tel" placeholder="8800-0000" readonly required />
+              </div>
+            </div>
+            <div class="form-field">
+              <label for="inqCategory">Саналын төрөл</label>
+              <select id="inqCategory">
+                <option value="Үйлчилгээний санал">Үйлчилгээний санал</option>
+                <option value="Хүргэлтийн хуваарь">Хүргэлтийн хуваарь</option>
+                <option value="Бүтээгдэхүүний чанар">Бүтээгдэхүүний чанар</option>
+                <option value="Байгууллагын хамтын ажиллагаа">Байгууллагын хамтын ажиллагаа</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="inqMessage">Таны санал хүсэлт</label>
+              <textarea id="inqMessage" rows="3" placeholder="Санал хүсэлтээ дэлгэрэнгүй бичнэ үү..." required></textarea>
+            </div>
+            <button type="submit" class="btn btn--primary">Санал илгээх</button>
+            <p id="inquiryFeedback" style="margin:10px 0 0;font-size:13px;font-weight:600;color:var(--primary);"></p>
+          </form>
+
+          <!-- User's Submitted Feedback List -->
+          <div id="submittedFeedbackSection" style="margin-top:1.5rem;padding-top:1.25rem;border-top:1px solid var(--border);display:none;">
+            <h3 style="margin:0 0 10px;font-size:15px;font-weight:700;">Бүртгэгдсэн санал хүсэлтүүд</h3>
+            <div id="submittedFeedbackList" style="display:flex;flex-direction:column;gap:8px;"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container" style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;">
+      <span>© 2026 ТУНГАЛАГ УС · Цэвэр Байгалийн Усны Хүргэлт</span>
+      <span>Улаанбаатар хот · Хэрэглэгчийн алба: 7700-1234</span>
+    </div>
+  </footer>
+
+  <!-- User Login / Register Modal -->
+  <div id="authModalBackdrop" class="drawer-backdrop"></div>
+  <div id="userAuthModal" class="auth-modal" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
+    <div class="auth-modal__header">
+      <div>
+        <h2 id="authModalTitle" style="margin:0;font-size:18px;font-weight:800;">Хэрэглэгчийн эрх</h2>
+        <p style="margin:2px 0 0;font-size:12px;color:var(--muted);">Нэвтэрсний дараа санал өгөх болон захиалга хийх боломжтой</p>
+      </div>
+      <button id="closeAuthModalBtn" type="button" class="btn btn--icon" aria-label="Хаах">✕</button>
+    </div>
+
+    <div class="auth-modal__tabs">
+      <button id="tabLoginBtn" type="button" class="auth-tab is-active">Нэвтрэх</button>
+      <button id="tabRegisterBtn" type="button" class="auth-tab">Бүртгүүлэх</button>
+    </div>
+
+    <div class="auth-modal__body">
+      <!-- Login Form -->
+      <form id="userLoginForm">
+        <div class="form-field">
+          <label for="loginPhoneOrEmail">Утасны дугаар эсвэл И-мэйл</label>
+          <input id="loginPhoneOrEmail" type="text" placeholder="99112233 эсвэл user@mail.mn" required />
+        </div>
+        <div class="form-field">
+          <label for="loginPassword">Нууц үг</label>
+          <input id="loginPassword" type="password" placeholder="••••••••" required />
+        </div>
+        <button type="submit" class="btn btn--primary" style="width:100%;">Нэвтрэх</button>
+        <p id="userLoginError" style="margin:10px 0 0;font-size:12px;font-weight:600;color:#dc2626;"></p>
+      </form>
+
+      <!-- Register Form -->
+      <form id="userRegisterForm" style="display:none;">
+        <div class="form-field">
+          <label for="regFullName">Таны нэр</label>
+          <input id="regFullName" type="text" placeholder="Жишээ: Б. Анужин" required />
+        </div>
+        <div class="form-field">
+          <label for="regPhone">Утасны дугаар</label>
+          <input id="regPhone" type="tel" placeholder="99112233" required />
+        </div>
+        <div class="form-field">
+          <label for="regEmail">И-мэйл (заавал биш)</label>
+          <input id="regEmail" type="email" placeholder="anujin@example.com" />
+        </div>
+        <div class="form-field">
+          <label for="regPassword">Нууц үг (хамгийн багадаа 6 тэмдэгт)</label>
+          <input id="regPassword" type="password" placeholder="••••••••" minlength="6" required />
+        </div>
+        <div class="form-field">
+          <label for="regPasswordConfirm">Нууц үг давтах</label>
+          <input id="regPasswordConfirm" type="password" placeholder="••••••••" minlength="6" required />
+        </div>
+        <button type="submit" class="btn btn--primary" style="width:100%;">Бүртгүүлэх</button>
+        <p id="userRegisterError" style="margin:10px 0 0;font-size:12px;font-weight:600;color:#dc2626;"></p>
+      </form>
+    </div>
+  </div>
+
+  <!-- Cart Drawer -->
+  <div id="drawerBackdrop" class="drawer-backdrop"></div>
+  <aside id="cartDrawer" class="cart-drawer" aria-label="Захиалгын сагс">
+    <div class="cart-drawer__header">
+      <h2 style="margin:0;font-size:18px;font-weight:800;">Таны сагс</h2>
+      <button id="closeCartBtn" type="button" class="btn btn--icon" aria-label="Хаах">✕</button>
+    </div>
+
+    <div class="cart-drawer__body">
+      <div id="cartItems"></div>
+
+      <div class="form-field" style="margin-top:14px;">
+        <label for="deliveryDistrict">Дүүрэг сонгох</label>
+        <select id="deliveryDistrict">
+          <option value="Сүхбаатар">Сүхбаатар (3,000₮)</option>
+          <option value="Чингэлтэй">Чингэлтэй (3,000₮)</option>
+          <option value="Баянгол">Баянгол (3,500₮)</option>
+          <option value="Баянзүрх">Баянзүрх (4,000₮)</option>
+          <option value="Хан-Уул">Хан-Уул (4,000₮)</option>
+          <option value="Сонгинохайрхан">Сонгинохайрхан (4,500₮)</option>
+        </select>
+      </div>
+
+      <div class="form-field">
+        <label for="deliveryTimeSlot">Хүргэлтийн цаг</label>
+        <select id="deliveryTimeSlot">
+          <option value="09:00–12:00">09:00–12:00 (Өглөө)</option>
+          <option value="12:00–15:00">12:00–15:00 (Үдийн цаг)</option>
+          <option value="15:00–18:00">15:00–18:00 (Үдээс хойш)</option>
+          <option value="18:00–21:00">18:00–21:00 (Орой)</option>
+        </select>
+      </div>
+
+      <div class="grid-2" style="gap:10px;">
+        <div class="form-field" style="margin-bottom:8px;">
+          <label for="customerName">Захиалагчийн нэр</label>
+          <input id="customerName" type="text" placeholder="Жишээ: Бат-Эрдэнэ" />
+        </div>
+        <div class="form-field" style="margin-bottom:8px;">
+          <label for="customerPhone">Утасны дугаар</label>
+          <input id="customerPhone" type="tel" placeholder="9911-2233" />
+        </div>
+      </div>
+
+      <div id="qpayPanel" class="qpay-box" style="display:none;">
+        <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:8px;">
+          <div>
+            <div style="font-size:11px;font-weight:800;text-transform:uppercase;color:var(--primary);">QPay Төлбөр</div>
+            <div id="qpayInvoiceId" style="font-size:12px;color:var(--muted);margin-top:2px;">Нэхэмжлэх: —</div>
+          </div>
+          <span id="qpayStatusBadge" style="padding:3px 9px;border-radius:999px;font-size:11px;font-weight:700;">
+            Хүлээгдэж буй (Туршилт)
+          </span>
+        </div>
+
+        <div style="display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:center;margin-top:12px;">
+          <div style="text-align:center;">
+            <div id="qpayQrGrid" class="qr-grid"></div>
+            <div style="font-size:10px;color:var(--muted);margin-top:4px;">QPay QR (Туршилт)</div>
+          </div>
+          <div>
+            <div class="form-field" style="margin-bottom:8px;">
+              <label for="qpayWalletSelect">Банк / Хэтэвч</label>
+              <select id="qpayWalletSelect">
+                <option value="khan">Khan Bank</option>
+                <option value="golomt">Golomt Bank</option>
+                <option value="state">State Bank</option>
+                <option value="hipay">HiPay</option>
+                <option value="toki">Toki</option>
+                <option value="monpay">Monpay</option>
+              </select>
+            </div>
+            <div style="display:flex;gap:6px;">
+              <button id="qpayVerifyBtn" type="button" class="btn btn--primary" style="flex:1;padding:8px 10px;font-size:12px;">Төлбөр шалгах</button>
+              <button id="qpayResetBtn" type="button" class="btn btn--secondary" style="padding:8px 10px;font-size:12px;">Хаах</button>
+            </div>
+          </div>
+        </div>
+        <p style="margin:10px 0 0;font-size:11px;color:var(--muted);line-height:1.45;">
+          * Frontend туршилтын нэхэмжлэх юм. Бодит төлбөр баталгаажуулахад QPay Merchant API ба сервер талын callback шаардлагатай.
+        </p>
+      </div>
+    </div>
+
+    <div class="cart-drawer__footer">
+      <div style="display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin-bottom:4px;">
+        <span>Барааны дүн:</span>
+        <span id="cartSubtotal">0₮</span>
+      </div>
+      <div style="display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin-bottom:8px;">
+        <span>Хүргэлтийн төлбөр:</span>
+        <span id="cartDeliveryFee">0₮</span>
+      </div>
+      <div style="display:flex;justify-content:space-between;font-size:17px;font-weight:800;margin-bottom:12px;">
+        <span>Нийт төлөх:</span>
+        <span id="cartGrandTotal">0₮</span>
+      </div>
+      <button id="qpayStartBtn" type="button" class="btn btn--primary" style="width:100%;">QPay-ээр төлөх</button>
+    </div>
+  </aside>
+
+  <script src="script.js"></script>
+</body>
+</html>

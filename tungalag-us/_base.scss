@@ -1,0 +1,57 @@
+@use "tokens" as *;
+@use "functions" as *;
+
+:root {
+  --bg: #{$bg-light};
+  --surface: #{$surface-light};
+  --surface-elevated: #{$surface-elevated-light};
+  --text: #{$text-light};
+  --muted: #{$muted-light};
+  --border: #{$border-light};
+  --primary: #{$primary};
+  --primary-dark: #{$primary-dark};
+  --accent: #{$accent};
+  --radius-sm: #{$radius-sm};
+  --radius-md: #{$radius-md};
+  --radius-lg: #{$radius-lg};
+  --shadow-sm: #{$shadow-sm};
+  --shadow-md: #{$shadow-md};
+  --shadow-lg: #{$shadow-lg};
+}
+
+html.dark {
+  --bg: #{$bg-dark};
+  --surface: #{$surface-dark};
+  --surface-elevated: #{$surface-elevated-dark};
+  --text: #{$text-dark};
+  --muted: #{$muted-dark};
+  --border: #{$border-dark};
+  --shadow-md: 0 16px 36px rgba(0, 0, 0, 0.42);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  margin: 0;
+  font-family: "Plus Jakarta Sans", Inter, "Noto Sans Mongolian", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}

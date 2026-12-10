@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="mn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ТУНГАЛАГ УС — Админ Нэвтрэлт ба Удирдлагын Самбар</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Mongolian:wght@400;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="admin-page">
+  <!-- Admin Login Gate -->
+  <div id="adminLoginGate" class="admin-login-gate">
+    <div class="form-box admin-login-card">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:16px;">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <span class="brand__badge" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path>
+            </svg>
+          </span>
+          <div>
+            <div class="brand__title">ТУНГАЛАГ УС · АДМИН</div>
+            <div class="brand__sub">Системийн удирдлагын нэвтрэлт</div>
+          </div>
+        </div>
+        <button id="loginThemeToggleBtn" type="button" class="btn btn--icon" aria-label="Горим солих">
+          <span id="loginThemeIcon">🌙</span>
+        </button>
+      </div>
+
+      <form id="adminLoginForm" novalidate>
+        <div class="form-field">
+          <label for="adminUsernameInput">Нэвтрэх нэр</label>
+          <input id="adminUsernameInput" type="text" placeholder="admin" autocomplete="username" required />
+        </div>
+
+        <div class="form-field">
+          <label for="adminPasswordInput">Нууц үг</label>
+          <div style="position:relative;display:flex;align-items:center;">
+            <input id="adminPasswordInput" type="password" placeholder="••••••••" autocomplete="current-password" style="padding-right:44px;" required />
+            <button id="togglePasswordBtn" type="button" aria-label="Нууц үг харах" style="position:absolute;right:8px;background:none;border:none;cursor:pointer;color:var(--muted);font-size:14px;padding:4px;">👁</button>
+          </div>
+        </div>
+
+        <label style="display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);margin-bottom:14px;cursor:pointer;">
+          <input id="adminRememberCheck" type="checkbox" style="width:auto;" />
+          <span>Нэвтэрсэн төлөв хадгалах</span>
+        </label>
+
+        <button type="submit" class="btn btn--primary" style="width:100%;">Нэвтрэх</button>
+
+        <p id="adminLoginError" style="margin:10px 0 0;font-size:12px;font-weight:600;color:#dc2626;"></p>
+
+        <div style="margin-top:14px;padding:10px 12px;border-radius:12px;background:var(--bg);border:1px solid var(--border);font-size:12px;color:var(--muted);">
+          <div><strong>Туршилтын эрх:</strong></div>
+          <div>Нэвтрэх нэр: <code>admin</code> · Нууц үг: <code>admin123</code></div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Admin Dashboard Content (Hidden until authenticated) -->
+  <div id="adminAppContainer" style="display:none;">
+    <header class="site-header">
+      <div class="container site-header__inner">
+        <a href="admin.html" class="brand">
+          <span class="brand__badge" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path>
+            </svg>
+          </span>
+          <span>
+            <span class="brand__title block">ТУНГАЛАГ УС · АДМИН</span>
+            <span class="brand__sub block">Захиалга, Цагийн Хуваарь ба Төлөв Хяналт</span>
+          </span>
+        </a>
+
+        <nav class="nav-links" aria-label="Админ цэс">
+          <a href="#admin-kpis-section">Үзүүлэлт</a>
+          <a href="#admin-orders-section">Захиалгууд</a>
+          <a href="#admin-feedback-section">Санал хүсэлт</a>
+        </nav>
+
+        <div class="header-actions">
+          <span id="adminActiveUserBadge" style="font-size:12px;font-weight:700;color:var(--primary);padding:6px 10px;border-radius:999px;background:color-mix(in srgb, var(--primary) 12%, transparent);">
+            👤 admin
+          </span>
+          <button id="themeToggleBtn" type="button" class="btn btn--icon" aria-label="Горим солих">
+            <span id="themeIcon">🌙</span>
+          </button>
+          <button id="adminSeedDemoBtn" type="button" class="btn btn--primary">
+            <span>+ Жишээ захиалга</span>
+          </button>
+          <button id="adminLogoutBtn" type="button" class="btn btn--secondary">
+            <span>Гарах</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="section" style="padding-top:2rem;">
+      <div class="container">
+        <div class="admin-topbar-banner">
+          <div>
+            <span class="hero__pill" style="margin-bottom:6px;">Хамгаалагдсан Админ Портал · admin.html</span>
+            <h1 style="margin:0 0 4px;font-size:28px;font-weight:900;">Захиалгын Админ Удирдлага</h1>
+            <p style="margin:0;color:var(--muted);font-size:14px;">
+              Хэрэглэгчийн үндсэн хуудаснаас админ хэсэг рүү орох холбоос байхгүй бөгөөд зөвхөн нэвтрэх эрхээр баталгаажиж захиалгуудыг удирдана.
+            </p>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button id="adminClearAllBtn" type="button" class="btn btn--secondary">Бүх захиалга цэвэрлэх</button>
+          </div>
+        </div>
+
+        <section id="admin-kpis-section" class="admin-kpis" style="margin-top:1.25rem;"></section>
+
+        <section id="admin-orders-section" class="form-box" style="margin-top:1.25rem;padding:1.25rem;">
+          <div class="admin-toolbar">
+            <div class="filter-bar" id="adminStatusFilters" role="tablist" aria-label="Захиалгын төлөвөөр шүүх">
+              <button type="button" class="filter-tab is-active" data-status="all">Бүгд</button>
+              <button type="button" class="filter-tab" data-status="Төлөгдсөн">Төлөгдсөн</button>
+              <button type="button" class="filter-tab" data-status="Хүлээгдэж буй">Хүлээгдэж буй</button>
+              <button type="button" class="filter-tab" data-status="Хүргэгдсэн">Хүргэгдсэн</button>
+            </div>
+            <div style="min-width:240px;flex:1;max-width:340px;">
+              <input id="adminSearchInput" type="text" class="admin-search" placeholder="Захиалгын дугаар, нэр, утас, дүүрэг, хаягаар хайх..." />
+            </div>
+          </div>
+
+          <div class="admin-table-wrap">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Захиалга</th>
+                  <th>Хэзээ захиалсан</th>
+                  <th>Харилцагч</th>
+                  <th>Бараа ба тоо</th>
+                  <th>Хүргэлт (Дүүрэг / Цаг)</th>
+                  <th>Дүн &amp; Төлбөр</th>
+                  <th>Төлөв</th>
+                  <th>Үйлдэл</th>
+                </tr>
+              </thead>
+              <tbody id="adminOrdersBody"></tbody>
+            </table>
+          </div>
+        </section>
+        <section id="admin-feedback-section" class="form-box" style="margin-top:1.25rem;padding:1.25rem;">
+          <div class="admin-toolbar" style="margin-bottom:1rem;">
+            <div>
+              <h2 style="margin:0 0 4px;font-size:20px;font-weight:800;">Хэрэглэгчдийн санал хүсэлт</h2>
+              <p style="margin:0;color:var(--muted);font-size:13px;">
+                Үндсэн хуудсаар нэвтэрч илгээсэн санал хүсэлтүүд энд харагдана.
+              </p>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+              <input
+                id="adminFeedbackSearchInput"
+                type="text"
+                class="admin-search"
+                placeholder="Нэр, утас, төрөл, агуулгаар хайх..."
+              />
+              <button id="adminClearFeedbacksBtn" type="button" class="btn btn--secondary">
+                Санал цэвэрлэх
+              </button>
+            </div>
+          </div>
+
+          <div id="adminFeedbackList" style="display:flex;flex-direction:column;gap:10px;"></div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container" style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;">
+        <span>© 2026 ТУНГАЛАГ УС · Дотоод Админ Систем</span>
+        <span>Улаанбаатар хот</span>
+      </div>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
