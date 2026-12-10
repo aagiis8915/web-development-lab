@@ -3,283 +3,158 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Лаборатори 06: Зургийн Цомог Портал (Gallery)</title>
+    <meta name="description" content="Монгол орны үзэсгэлэнт газруудын зургийн цомог">
+    <title>Монгол орны зургийн цомог</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <header class="site-header">
-        <div class="header-inner">
-            <div class="brand">
-                <span class="brand-icon" aria-hidden="true">
-                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <rect x="3" y="3" width="18" height="18" rx="3"></rect>
-                        <circle cx="8.5" cy="8.5" r="1.5"></circle>
-                        <polyline points="21 15 16 10 5 21"></polyline>
-                    </svg>
-                </span>
-                <div>
-                    <h1>Зургийн Цомог Портал</h1>
-                    <p class="brand-sub">Лаборатори 06 • CSS3 Animation, 3D Flip &amp; Multimedia</p>
-                </div>
-            </div>
 
-            <div class="header-controls">
-                <button type="button" class="btn-control" id="flipAllBtn" aria-pressed="false" title="Бүх картыг эргүүлэх">
-                    <span aria-hidden="true">🔄</span>
-                    <span id="flipAllText">Бүгдийг эргүүлэх</span>
-                </button>
-                <button type="button" class="btn-control" id="themeToggle" aria-label="Өнгөний горим солих" title="Dark / Light горим">
-                    <span id="themeIcon" aria-hidden="true">🌙</span>
-                    <span id="themeText">Dark</span>
-                </button>
-            </div>
+    <!-- Loader -->
+    <div class="loader" id="loader">
+        <div class="spinner"></div>
+        <p>Уншиж байна...</p>
+    </div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="logo">
+            <svg width="40" height="40" viewBox="0 0 100 100"
+                 xmlns="http://www.w3.org/2000/svg" aria-label="Gallery logo" role="img">
+                <rect x="5" y="5" width="90" height="90" rx="18" fill="#e63946"/>
+                <circle cx="70" cy="30" r="10" fill="#fff"/>
+                <path d="M15 75 L40 40 L58 62 L70 48 L90 75 Z" fill="#fff"/>
+            </svg>
+            <span>PHOTO GALLERY</span>
         </div>
+
+        <button id="themeToggle" class="theme-btn" aria-label="Dark mode солих">
+            🌙
+        </button>
     </header>
 
-    <main class="container">
-        <!-- Gallery хэсэг -->
-        <section class="gallery-section" aria-labelledby="gallery-heading">
-            <div class="section-header">
-                <div>
-                    <h2 id="gallery-heading">Онцлох Зургийн Цомог</h2>
-                    <p class="section-desc">Карт дээр хулганаа авчрах, focus хийх эсвэл «Эргүүлэх» товч дарж 3D flip эффектийг шалгана уу.</p>
-                </div>
-            </div>
+    <!-- Main -->
+    <main>
 
-            <div class="gallery-grid" id="galleryGrid">
-                <!-- Card 1 -->
-                <article class="flip-card" style="--i: 0;">
-                    <div class="flip-card-inner">
-                        <div class="flip-card-front">
-                            <figure class="card-media">
-                                <img src="img/photo1.jpg" alt="Уулын өглөөний манан ба нар мандах үе" loading="lazy">
-                                <figcaption class="card-caption">
-                                    <span class="card-tag">Байгаль</span>
-                                    <h3>Өглөөний Мандал</h3>
-                                </figcaption>
-                            </figure>
-                            <div class="card-footer">
-                                <span class="photo-id">#01</span>
-                                <button type="button" class="btn-flip" aria-label="Өглөөний Мандал картын ар талыг харах">Эргүүлэх ↻</button>
-                            </div>
+        <section class="intro">
+            <h1>Монгол орны үзэсгэлэнт байгаль</h1>
+            <p>Монгол орны гайхамшигт газруудын гэрэл зургийн цомог</p>
+        </section>
+
+        <!-- Gallery -->
+        <section class="gallery-section" aria-labelledby="galleryTitle">
+            <h2 id="galleryTitle">Зургийн цомог</h2>
+
+            <div class="gallery">
+
+                <article class="gallery-card" tabindex="0">
+                    <div class="card-inner">
+                        <div class="card-front">
+                            <img src="images/photo1.jpg" alt="Хөвсгөл нуур">
+                            <h3>Хөвсгөл нуур</h3>
                         </div>
-                        <div class="flip-card-back">
-                            <span class="card-tag">Тайлбар • #01</span>
-                            <h3>Өглөөний Мандал</h3>
-                            <p>Нар мандах мөчид уулын хөндийг бүрхэх зөөлөн манан болон алтан туяаг буулгасан гэрэл зураг.</p>
-                            <ul class="meta-list">
-                                <li><strong>Файл:</strong> img/photo1.jpg</li>
-                                <li><strong>Төлөв:</strong> 3D Flip Card</li>
-                            </ul>
-                            <button type="button" class="btn-flip btn-flip-back" aria-label="Өглөөний Мандал картын урд тал руу буцах">Буцах ↺</button>
+                        <div class="card-back">
+                            <h3>Хөвсгөл нуур</h3>
+                            <p>Огноо: 2026.06.15</p>
+                            <p>Газар: Хөвсгөл аймаг</p>
                         </div>
                     </div>
                 </article>
 
-                <!-- Card 2 -->
-                <article class="flip-card" style="--i: 1;">
-                    <div class="flip-card-inner">
-                        <div class="flip-card-front">
-                            <figure class="card-media">
-                                <img src="img/photo2.jpg" alt="Орчин үеийн хотын шөнийн гэрэлтүүлэг" loading="lazy">
-                                <figcaption class="card-caption">
-                                    <span class="card-tag">Хот</span>
-                                    <h3>Шөнийн Мегаполис</h3>
-                                </figcaption>
-                            </figure>
-                            <div class="card-footer">
-                                <span class="photo-id">#02</span>
-                                <button type="button" class="btn-flip" aria-label="Шөнийн Мегаполис картын ар талыг харах">Эргүүлэх ↻</button>
-                            </div>
+                <article class="gallery-card" tabindex="0">
+                    <div class="card-inner">
+                        <div class="card-front">
+                            <img src="images/photo2.jpg" alt="Говь цөл">
+                            <h3>Говь цөл</h3>
                         </div>
-                        <div class="flip-card-back">
-                            <span class="card-tag">Тайлбар • #02</span>
-                            <h3>Шөнийн Мегаполис</h3>
-                            <p>Өндөр барилгуудын гэрэл, хөдөлгөөний урсгал болон шөнийн хотын эрч хүчийг харуулсан зураг.</p>
-                            <ul class="meta-list">
-                                <li><strong>Файл:</strong> img/photo2.jpg</li>
-                                <li><strong>Төлөв:</strong> 3D Flip Card</li>
-                            </ul>
-                            <button type="button" class="btn-flip btn-flip-back" aria-label="Шөнийн Мегаполис картын урд тал руу буцах">Буцах ↺</button>
+                        <div class="card-back">
+                            <h3>Говь цөл</h3>
+                            <p>Огноо: 2026.06.16</p>
+                            <p>Газар: Өмнөговь аймаг</p>
                         </div>
                     </div>
                 </article>
 
-                <!-- Card 3 -->
-                <article class="flip-card" style="--i: 2;">
-                    <div class="flip-card-inner">
-                        <div class="flip-card-front">
-                            <figure class="card-media">
-                                <img src="img/photo3.jpg" alt="Тал нутгийн цэлмэг тэнгэр ба зам" loading="lazy">
-                                <figcaption class="card-caption">
-                                    <span class="card-tag">Аялал</span>
-                                    <h3>Уудам Тал Нутаг</h3>
-                                </figcaption>
-                            </figure>
-                            <div class="card-footer">
-                                <span class="photo-id">#03</span>
-                                <button type="button" class="btn-flip" aria-label="Уудам Тал Нутаг картын ар талыг харах">Эргүүлэх ↻</button>
-                            </div>
+                <article class="gallery-card" tabindex="0">
+                    <div class="card-inner">
+                        <div class="card-front">
+                            <img src="images/photo3.jpg" alt="Алтайн уулс">
+                            <h3>Алтайн уулс</h3>
                         </div>
-                        <div class="flip-card-back">
-                            <span class="card-tag">Тайлбар • #03</span>
-                            <h3>Уудам Тал Нутаг</h3>
-                            <p>Хязгааргүй мэт үргэлжлэх тал нутаг, цэвэр агаар, аялалын замын амар амгалан уур амьсгал.</p>
-                            <ul class="meta-list">
-                                <li><strong>Файл:</strong> img/photo3.jpg</li>
-                                <li><strong>Төлөв:</strong> 3D Flip Card</li>
-                            </ul>
-                            <button type="button" class="btn-flip btn-flip-back" aria-label="Уудам Тал Нутаг картын урд тал руу буцах">Буцах ↺</button>
+                        <div class="card-back">
+                            <h3>Алтайн уулс</h3>
+                            <p>Огноо: 2026.06.17</p>
+                            <p>Газар: Баян-Өлгий аймаг</p>
                         </div>
                     </div>
                 </article>
 
-                <!-- Card 4 -->
-                <article class="flip-card" style="--i: 3;">
-                    <div class="flip-card-inner">
-                        <div class="flip-card-front">
-                            <figure class="card-media">
-                                <img src="img/photo4.jpg" alt="Минималист архитектур болон гэрэл сүүдэр" loading="lazy">
-                                <figcaption class="card-caption">
-                                    <span class="card-tag">Архитектур</span>
-                                    <h3>Гэрэл ба Геометр</h3>
-                                </figcaption>
-                            </figure>
-                            <div class="card-footer">
-                                <span class="photo-id">#04</span>
-                                <button type="button" class="btn-flip" aria-label="Гэрэл ба Геометр картын ар талыг харах">Эргүүлэх ↻</button>
-                            </div>
+                <article class="gallery-card" tabindex="0">
+                    <div class="card-inner">
+                        <div class="card-front">
+                            <img src="images/photo4.jpg" alt="Тэрэлж">
+                            <h3>Тэрэлж</h3>
                         </div>
-                        <div class="flip-card-back">
-                            <span class="card-tag">Тайлбар • #04</span>
-                            <h3>Гэрэл ба Геометр</h3>
-                            <p>Тэгш хэм, хурц сүүдэр, цэвэр шугамын хослолоор бүтсэн орчин үеийн архитектурын хэсэг.</p>
-                            <ul class="meta-list">
-                                <li><strong>Файл:</strong> img/photo4.jpg</li>
-                                <li><strong>Төлөв:</strong> 3D Flip Card</li>
-                            </ul>
-                            <button type="button" class="btn-flip btn-flip-back" aria-label="Гэрэл ба Геометр картын урд тал руу буцах">Буцах ↺</button>
+                        <div class="card-back">
+                            <h3>Тэрэлж</h3>
+                            <p>Огноо: 2026.06.18</p>
+                            <p>Газар: Улаанбаатар</p>
                         </div>
                     </div>
                 </article>
 
-                <!-- Card 5 -->
-                <article class="flip-card" style="--i: 4;">
-                    <div class="flip-card-inner">
-                        <div class="flip-card-front">
-                            <figure class="card-media">
-                                <img src="img/photo5.jpg" alt="Намрын ойн шар навчис ба жим" loading="lazy">
-                                <figcaption class="card-caption">
-                                    <span class="card-tag">Улирал</span>
-                                    <h3>Намрын Алтан Ой</h3>
-                                </figcaption>
-                            </figure>
-                            <div class="card-footer">
-                                <span class="photo-id">#05</span>
-                                <button type="button" class="btn-flip" aria-label="Намрын Алтан Ой картын ар талыг харах">Эргүүлэх ↻</button>
-                            </div>
+                <article class="gallery-card" tabindex="0">
+                    <div class="card-inner">
+                        <div class="card-front">
+                            <img src="images/photo5.jpg" alt="Орхоны хүрхрээ">
+                            <h3>Орхоны хүрхрээ</h3>
                         </div>
-                        <div class="flip-card-back">
-                            <span class="card-tag">Тайлбар • #05</span>
-                            <h3>Намрын Алтан Ой</h3>
-                            <p>Шар, улбар шар өнгөөр хувирсан моддын навчис, намрын зөөлөн салхины мэдрэмж.</p>
-                            <ul class="meta-list">
-                                <li><strong>Файл:</strong> img/photo5.jpg</li>
-                                <li><strong>Төлөв:</strong> 3D Flip Card</li>
-                            </ul>
-                            <button type="button" class="btn-flip btn-flip-back" aria-label="Намрын Алтан Ой картын урд тал руу буцах">Буцах ↺</button>
+                        <div class="card-back">
+                            <h3>Орхоны хүрхрээ</h3>
+                            <p>Огноо: 2026.06.19</p>
+                            <p>Газар: Өвөрхангай аймаг</p>
                         </div>
                     </div>
                 </article>
 
-                <!-- Card 6 -->
-                <article class="flip-card" style="--i: 5;">
-                    <div class="flip-card-inner">
-                        <div class="flip-card-front">
-                            <figure class="card-media">
-                                <img src="img/photo6.jpg" alt="Далайн эргийн долгио ба үдшийн тэнгэр" loading="lazy">
-                                <figcaption class="card-caption">
-                                    <span class="card-tag">Далай</span>
-                                    <h3>Үдшийн Долгио</h3>
-                                </figcaption>
-                            </figure>
-                            <div class="card-footer">
-                                <span class="photo-id">#06</span>
-                                <button type="button" class="btn-flip" aria-label="Үдшийн Долгио картын ар талыг харах">Эргүүлэх ↻</button>
-                            </div>
-                        </div>
-                        <div class="flip-card-back">
-                            <span class="card-tag">Тайлбар • #06</span>
-                            <h3>Үдшийн Долгио</h3>
-                            <p>Эрэг мөргөн цацрах далайн долгио, ягаан ягаан туяат үдшийн тэнгэрийн хослол.</p>
-                            <ul class="meta-list">
-                                <li><strong>Файл:</strong> img/photo6.jpg</li>
-                                <li><strong>Төлөв:</strong> 3D Flip Card</li>
-                            </ul>
-                            <button type="button" class="btn-flip btn-flip-back" aria-label="Үдшийн Долгио картын урд тал руу буцах">Буцах ↺</button>
-                        </div>
-                    </div>
-                </article>
             </div>
         </section>
 
-        <!-- Multimedia хэсэг: Video + Track, Inline SVG, Iframe -->
-        <section class="media-section" aria-labelledby="media-heading">
-            <h2 id="media-heading">Мултимедиа Нэмэлт Хэсэг</h2>
-            <p class="section-desc">Видео тоглуулагч (хадмал орчуулгатай), вектор график ба суулгагдсан хөтөч/видео фрэйм.</p>
+        <!-- Video -->
+        <section class="video-section">
+            <h2>Богино бичлэг</h2>
 
-            <div class="media-grid">
-                <!-- Video + Track -->
-                <article class="media-card">
-                    <h3>Видео Танилцуулга (MP4 / WebM / VTT)</h3>
-                    <video class="video-player" controls preload="metadata" poster="img/photo1.jpg">
-                        <source src="video/clip.mp4" type="video/mp4">
-                        <source src="video/clip.webm" type="video/webm">
-                        <track kind="subtitles" src="video/clip.mn.vtt" srclang="mn" label="Монгол хэл" default>
-                        Таны хөтөч HTML5 видео тоглуулагчийг дэмжихгүй байна.
-                    </video>
-                    <p class="media-note">Хадмал орчуулга: <code>video/clip.mn.vtt</code> (Монгол хэл).</p>
-                </article>
+            <video controls width="600">
+    <source src="video/sample.mp4" type="video/mp4">
 
-                <!-- Inline SVG -->
-                <article class="media-card">
-                    <h3>Вектор График (Inline SVG)</h3>
-                    <div class="svg-showcase">
-                        <svg class="animated-badge-svg" width="160" height="160" viewBox="0 0 160 160" role="img" aria-label="Цомгийн гоёл чимэглэлийн вектор тэмдэг">
-                            <defs>
-                                <linearGradient id="svgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                                    <stop offset="0%" stop-color="var(--accent-primary)" />
-                                    <stop offset="100%" stop-color="var(--accent-secondary)" />
-                                </linearGradient>
-                            </defs>
-                            <circle class="svg-ring" cx="80" cy="80" r="64" fill="none" stroke="url(#svgGrad)" stroke-width="4" stroke-dasharray="10 6" />
-                            <circle cx="80" cy="80" r="46" fill="var(--surface-elevated)" stroke="var(--border-subtle)" stroke-width="2" />
-                            <polygon points="80,48 89,69 112,71 94,86 100,108 80,96 60,108 66,86 48,71 71,69" fill="url(#svgGrad)" />
-                        </svg>
-                    </div>
-                    <p class="media-note">Хэмжээ алдахгүй цэвэр вектор дүрслэл ба зөөлөн хөдөлгөөн.</p>
-                </article>
-            </div>
-
-            <!-- Safe Iframe -->
-            <article class="media-card iframe-card">
-                <h3>Суулгагдсан Хүрээ (Iframe)</h3>
-                <div class="iframe-wrapper">
-                    <iframe
-                        src="about:blank"
-                        title="Зургийн цомог нэмэлт хүрээ"
-                        loading="lazy"
-                        referrerpolicy="no-referrer"
-                        sandbox="allow-scripts allow-same-origin">
-                    </iframe>
-                </div>
-                <p class="media-note">Аюулгүй байдлын үүднээс <code>sandbox</code> болон <code>referrerpolicy="no-referrer"</code> тохиргоотой.</p>
-            </article>
+    <track
+        src="./video/captions.vtt"
+        kind="captions"
+        srclang="mn"
+        label="Монгол хэл"
+        default>
+</video>
         </section>
+
+        <!-- Map -->
+        <section class="map-section">
+            <h2>Байршил</h2>
+
+            <iframe
+                src="https://www.google.com/maps?q=Khuvsgul+Lake+Mongolia&output=embed"
+                width="100%"
+                height="350"
+                style="border:0"
+                loading="lazy"
+                title="Хөвсгөл нуурын газрын зураг"
+                allowfullscreen>
+            </iframe>
+        </section>
+
     </main>
 
-    <footer class="site-footer">
-        <p>&copy; 2026 Зургийн Цомог Портал • Лаборатори 06</p>
+    <!-- Footer -->
+    <footer class="footer">
+        <p>© 2026 Photo Gallery | Монгол орны үзэсгэлэнт байгаль</p>
     </footer>
 
     <script src="script.js"></script>
