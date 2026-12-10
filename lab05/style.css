@@ -31,7 +31,7 @@ a {
 
 header {
     background: #181818;
-    border-bottom: 3px solid #e63946;
+    border-bottom: 3px solid #00FFFF;
     padding: 20px 5%;
     display: flex;
     justify-content: space-between;
@@ -42,7 +42,7 @@ header {
 
 .title {
     margin: 0;
-    color: #ff4655;
+    color: #00FFFF;
     font-size: 1.6rem;
 }
 
@@ -70,7 +70,7 @@ nav a {
 
 nav a:hover,
 nav a:focus-visible {
-    background: #e63946;
+    background: #00FFFF;
 }
 
 /* ===== MAIN LAYOUT - CSS GRID ===== */
@@ -161,7 +161,7 @@ h2 {
 
 .form-box legend {
     padding: 0 8px;
-    color: #ff4655;
+    color: #00FFFF;
     font-weight: 600;
 }
 
@@ -188,7 +188,7 @@ h2 {
 
 .form-box input[type="radio"],
 .form-box input[type="checkbox"] {
-    accent-color: #e63946;
+    accent-color: #00FFFF;
 }
 
 .form-box textarea {
@@ -198,7 +198,7 @@ h2 {
 .form-box input:focus,
 .form-box select:focus,
 .form-box textarea:focus {
-    outline: 2px solid #e63946;
+    outline: 2px solid #00FFFF;
     outline-offset: 1px;
 }
 
