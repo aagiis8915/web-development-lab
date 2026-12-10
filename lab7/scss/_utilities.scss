@@ -1,0 +1,29 @@
+@use "functions" as *;
+
+$spacings: (
+  "sm": rem(15px),
+  "md": rem(25px),
+  "lg": rem(40px)
+);
+
+@each $key, $val in $spacings {
+  .u-mt-#{$key} {
+    margin-top: $val;
+  }
+
+  .u-mb-#{$key} {
+    margin-bottom: $val;
+  }
+
+  .u-p-#{$key} {
+    padding: $val;
+  }
+}
+
+$alignments: center, left, right;
+
+@each $align in $alignments {
+  .u-text-#{$align} {
+    text-align: $align;
+  }
+}
