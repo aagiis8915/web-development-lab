@@ -1,0 +1,554 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+/* ===== GENERAL ===== */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: 'Poppins', Arial, sans-serif;
+    background: #101010;
+    color: #f5f5f5;
+    line-height: 1.6;
+}
+
+img {
+    max-width: 100%;
+}
+
+a {
+    color: inherit;
+}
+
+/* ===== HEADER ===== */
+
+header {
+    background: #181818;
+    border-bottom: 3px solid #e63946;
+    padding: 20px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+    flex-wrap: wrap;
+}
+
+.title {
+    margin: 0;
+    color: #ff4655;
+    font-size: 1.6rem;
+}
+
+/* ===== NAVIGATION - FLEXBOX ===== */
+
+nav ul {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+}
+
+nav a {
+    display: block;
+    padding: 9px 16px;
+    color: #f5f5f5;
+    text-decoration: none;
+    border-radius: 6px;
+    transition: background 0.2s ease;
+}
+
+nav a:hover,
+nav a:focus-visible {
+    background: #e63946;
+}
+
+/* ===== MAIN LAYOUT - CSS GRID ===== */
+
+main {
+    max-width: 1400px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 32px 24px;
+}
+
+
+/* Main layout */
+article {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+        "form"
+        "interests"
+        "grades";
+    gap: 24px;
+    align-items: start;
+}
+
+article > section:first-child {
+    grid-area: form;
+}
+
+article > section:nth-child(2) {
+    grid-area: interests;
+}
+
+article > section:nth-child(3) {
+    grid-area: grades;
+}
+
+/* 6 cards: desktop дээр 3 багана */
+article > section:nth-child(2) ul {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+}
+
+/* Tablet: 2 багана */
+@media (min-width: 601px) and (max-width: 900px) {
+    article > section:nth-child(2) ul {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* Mobile: 1 багана */
+@media (max-width: 600px) {
+    article > section:nth-child(2) ul {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+
+h2 {
+    margin-top: 0;
+    color: #f5f5f5;
+    font-size: 1.3rem;
+}
+
+/* ===== FORM INTRODUCTION ===== */
+
+.form-container {
+    position: relative;
+    margin-bottom: 24px;
+}
+
+.form-container p {
+    color: #bbb;
+}
+
+/* ===== FORM FIELDS ===== */
+
+.form-box {
+    min-width: 0;
+    margin: 0 0 20px;
+    padding: 20px;
+    border: 1px solid #444;
+    border-radius: 8px;
+}
+
+.form-box legend {
+    padding: 0 8px;
+    color: #ff4655;
+    font-weight: 600;
+}
+
+.form-box label {
+    display: inline-block;
+    margin: 8px 0 5px;
+}
+
+.form-box input:not([type="radio"]):not([type="checkbox"]):not([type="file"]),
+.form-box select,
+.form-box textarea {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    padding: 11px 12px;
+    margin-bottom: 12px;
+    font: inherit;
+    color: #f5f5f5;
+    background: #101010;
+    border: 1px solid #444;
+    border-radius: 6px;
+}
+
+.form-box input[type="radio"],
+.form-box input[type="checkbox"] {
+    accent-color: #e63946;
+}
+
+.form-box textarea {
+    resize: vertical;
+}
+
+.form-box input:focus,
+.form-box select:focus,
+.form-box textarea:focus {
+    outline: 2px solid #e63946;
+    outline-offset: 1px;
+}
+
+/* ===== BUTTONS ===== */
+
+.submit-btn,
+.reset-btn {
+    display: inline-block;
+    padding: 12px 20px;
+    margin: 5px 8px 5px 0;
+    font: inherit;
+    font-weight: 600;
+    color: white;
+    background: #e63946;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.submit-btn:hover {
+    background: #c92533;
+}
+
+.reset-btn {
+    background: #333;
+    border: 1px solid #555;
+}
+
+.reset-btn:hover {
+    background: #444;
+}
+
+/* ===== INTEREST CARDS - CSS GRID ===== */
+
+article > section:nth-child(2) ul {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+}
+
+article > section:nth-child(2) li {
+    min-width: 0;
+    min-height: 110px;
+    display: flex;
+    align-items: center;
+    padding: 18px 14px;
+    background: #242424;
+    border: 1px solid #383838;
+    border-left: 3px solid #e63946;
+    border-radius: 8px;
+    overflow-wrap: anywhere;
+    transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+article > section:nth-child(2) li:hover {
+    transform: translateY(-3px);
+    border-color: #e63946;
+}
+
+/* Карт доторх тайлбар текстийг нуух */
+article > section:nth-child(2) li p {
+    display: none;
+}
+
+/* Карт доторх гарчиг */
+
+article > section:nth-child(2) li h3 {
+    margin: 0;
+    color: #ff4655;
+    font-size: 1rem;
+    line-height: 1.5;
+}
+
+/* ===== GRADES TABLE ===== */
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+}
+
+th,
+td {
+    padding: 12px 10px;
+    text-align: left;
+    border-bottom: 1px solid #393939;
+    overflow-wrap: anywhere;
+}
+
+th {
+    color: #ff6570;
+    background: #242424;
+}
+
+tbody tr:hover {
+    background: #242424;
+}
+
+/* ===== FOOTER ===== */
+
+footer {
+    margin-top: 24px;
+    padding: 24px 16px;
+    text-align: center;
+    color: #aaa;
+    background: #181818;
+    border-top: 2px solid #e63946;
+}
+
+footer p {
+    margin: 0;
+}
+
+/* ===== TABLET: 601px - 900px ===== */
+
+@media (min-width: 601px) and (max-width: 900px) {
+    header {
+        justify-content: center;
+        text-align: center;
+    }
+
+    nav {
+        width: 100%;
+    }
+
+    article {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-areas:
+            "form form"
+            "interests grades";
+        gap: 18px;
+    }
+
+    article > section {
+        padding: 20px;
+    }
+
+    article > section:nth-child(2) ul {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* ===== MOBILE: 600px AND BELOW ===== */
+
+@media (max-width: 600px) {
+    header {
+        padding: 18px 14px;
+        flex-direction: column;
+        gap: 14px;
+    }
+
+    .title {
+        font-size: 1.3rem;
+        text-align: center;
+    }
+
+    nav {
+        width: 100%;
+    }
+
+    nav ul {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+    }
+
+    nav a {
+        padding: 10px;
+        background: #242424;
+    }
+
+    main {
+        padding: 18px 12px;
+    }
+
+    article {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas:
+            "form"
+            "interests"
+            "grades";
+        gap: 16px;
+    }
+
+    article > section {
+        padding: 16px;
+    }
+
+    .form-box {
+        padding: 14px;
+    }
+
+    .submit-btn,
+    .reset-btn {
+        width: 100%;
+        margin: 6px 0;
+    }
+
+    article > section:nth-child(2) ul {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    th,
+    td {
+        padding: 9px 6px;
+        font-size: 0.85rem;
+    }
+}
+
+/* ===== PREVENT HORIZONTAL OVERFLOW ===== */
+
+@media (max-width: 1400px) {
+    body {
+        overflow-x: clip;
+    }
+}
+
+/* ===== DEVICE PREVIEW BUTTONS ===== */
+
+.preview-toolbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 14px;
+    background: #202020;
+    border-bottom: 2px solid #e63946;
+}
+
+.preview-toolbar span {
+    font-weight: 600;
+}
+
+.preview-toolbar button {
+    width: auto;
+    padding: 9px 16px;
+    color: white;
+    background: #333;
+    border: 1px solid #555;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+.preview-toolbar button.active {
+    background: #e63946;
+    border-color: #ff4655;
+}
+
+/* Preview container */
+
+.site-preview {
+    width: 100%;
+    margin: 0 auto;
+    transition: width 0.3s ease;
+    background: #101010;
+}
+
+.site-preview.mobile-view {
+    width: 375px;
+    max-width: 100%;
+}
+
+.site-preview.tablet-view {
+    width: 768px;
+    max-width: 100%;
+}
+
+.site-preview.desktop-view {
+    width: 100%;
+    max-width: 1400px;
+}
+
+/* Mobile preview layout */
+
+.site-preview.mobile-view .header-inner {
+    flex-direction: column;
+}
+
+.site-preview.mobile-view nav ul {
+    flex-direction: column;
+    align-items: stretch;
+}
+
+.site-preview.mobile-view .content-grid {
+    grid-template-columns: minmax(0, 1fr);
+}
+
+.site-preview.mobile-view .form-grid {
+    grid-template-columns: minmax(0, 1fr);
+}
+
+.site-preview.mobile-view .interest-list {
+    grid-template-columns: minmax(0, 1fr);
+}
+
+.site-preview.mobile-view .button-group {
+    flex-direction: column;
+}
+
+.site-preview.mobile-view .button-group button {
+    width: 100%;
+}
+
+/* Tablet preview layout */
+
+.site-preview.tablet-view .header-inner {
+    flex-direction: column;
+}
+
+.site-preview.tablet-view nav ul {
+    flex-direction: row;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.site-preview.tablet-view .content-grid {
+    grid-template-columns: minmax(0, 1fr);
+}
+
+.site-preview.tablet-view .form-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.site-preview.tablet-view .interest-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+/* Narrow screens: toolbar */
+
+@media (max-width: 480px) {
+    .preview-toolbar {
+        gap: 6px;
+        padding: 10px 6px;
+    }
+
+    .preview-toolbar span {
+        width: 100%;
+        text-align: center;
+    }
+
+    .preview-toolbar button {
+        padding: 8px 10px;
+        font-size: 0.85rem;
+    }
+}
