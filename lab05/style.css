@@ -212,7 +212,7 @@ h2 {
     font: inherit;
     font-weight: 600;
     color: white;
-    background: #e63946;
+    background: #00FFFF;
     border: none;
     border-radius: 6px;
     cursor: pointer;
@@ -220,7 +220,7 @@ h2 {
 }
 
 .submit-btn:hover {
-    background: #c92533;
+    background: #00FFFF;
 }
 
 .reset-btn {
@@ -251,7 +251,7 @@ article > section:nth-child(2) li {
     padding: 18px 14px;
     background: #242424;
     border: 1px solid #383838;
-    border-left: 3px solid #e63946;
+    border-left: 3px solid #00FFFF;
     border-radius: 8px;
     overflow-wrap: anywhere;
     transition: transform 0.2s ease, border-color 0.2s ease;
@@ -259,7 +259,7 @@ article > section:nth-child(2) li {
 
 article > section:nth-child(2) li:hover {
     transform: translateY(-3px);
-    border-color: #e63946;
+    border-color: #00FFFF;
 }
 
 /* Карт доторх тайлбар текстийг нуух */
@@ -271,7 +271,7 @@ article > section:nth-child(2) li p {
 
 article > section:nth-child(2) li h3 {
     margin: 0;
-    color: #ff4655;
+    color: #00FFFF;
     font-size: 1rem;
     line-height: 1.5;
 }
@@ -293,7 +293,7 @@ td {
 }
 
 th {
-    color: #ff6570;
+    color: #00FFFF;
     background: #242424;
 }
 
@@ -309,7 +309,7 @@ footer {
     text-align: center;
     color: #aaa;
     background: #181818;
-    border-top: 2px solid #e63946;
+    border-top: 2px solid #00FFFF;
 }
 
 footer p {
@@ -433,7 +433,7 @@ footer p {
     gap: 10px;
     padding: 14px;
     background: #202020;
-    border-bottom: 2px solid #e63946;
+    border-bottom: 2px solid #00FFFF;
 }
 
 .preview-toolbar span {
@@ -451,8 +451,8 @@ footer p {
 }
 
 .preview-toolbar button.active {
-    background: #e63946;
-    border-color: #ff4655;
+    background: #00FFFF;
+    border-color: #00FFFF;
 }
 
 /* Preview container */
