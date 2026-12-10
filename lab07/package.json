@@ -1,0 +1,12 @@
+{
+  "name": "photo-gallery-sass",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "sass:watch": "sass scss/main.scss style.css --watch",
+    "sass:build": "sass scss/main.scss style.css --style=compressed --no-source-map"
+  },
+  "devDependencies": {
+    "sass": "^1.80.0"
+  }
+}

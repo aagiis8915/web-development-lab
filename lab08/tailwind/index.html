@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Монгол орны үзэсгэлэнт газруудын зургийн цомог — Tailwind CSS">
+    <title>Монгол орны зургийн цомог (Tailwind)</title>
+    <link href="./dist/output.css" rel="stylesheet">
+</head>
+<body class="min-h-screen flex flex-col bg-gray-100 text-gray-900 dark:bg-zinc-950 dark:text-zinc-100 transition-colors">
+
+    <!-- Navbar -->
+    <header class="sticky top-0 z-20 bg-white/90 dark:bg-zinc-900/90 backdrop-blur border-b border-gray-200 dark:border-zinc-800">
+        <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-4">
+            <a href="#" class="flex items-center gap-2 font-bold text-lg tracking-tight">
+                <svg width="32" height="32" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-label="Gallery logo" role="img">
+                    <rect x="5" y="5" width="90" height="90" rx="18" fill="#e63946"/>
+                    <circle cx="70" cy="30" r="10" fill="#fff"/>
+                    <path d="M15 75 L40 40 L58 62 L70 48 L90 75 Z" fill="#fff"/>
+                </svg>
+                <span>PHOTO GALLERY</span>
+            </a>
+
+            <nav class="flex items-center gap-5 text-sm font-medium">
+                <a href="#gallery" class="hover:text-brand transition-colors">Цомог</a>
+                <a href="#media" class="hover:text-brand transition-colors">Бичлэг &amp; Газрын зураг</a>
+                <a href="#feedback" class="hover:text-brand transition-colors">Сэтгэгдэл</a>
+            </nav>
+
+            <button id="themeToggle" type="button" class="px-3.5 py-2 rounded-lg bg-brand text-white text-sm font-medium hover:opacity-90 transition cursor-pointer" aria-label="Dark mode солих">
+                🌙 Dark mode
+            </button>
+        </div>
+    </header>
+
+    <!-- Main -->
+    <main class="flex-1">
+        <section class="py-14 px-4 text-center border-b border-gray-200 dark:border-zinc-800">
+            <div class="max-w-3xl mx-auto">
+                <h1 class="text-3xl sm:text-4xl font-bold mb-3">Монгол орны үзэсгэлэнт байгаль</h1>
+                <p class="text-gray-600 dark:text-zinc-400 mb-6">Монгол орны гайхамшигт газруудын гэрэл зургийн цомог</p>
+                <a href="#gallery" class="inline-block px-5 py-2.5 rounded-lg bg-brand text-white font-medium hover:opacity-90 transition">
+                    Зургууд үзэх
+                </a>
+            </div>
+        </section>
+
+        <!-- 3 баганатай Card Grid -->
+        <section id="gallery" class="py-12 px-4">
+            <div class="max-w-6xl mx-auto">
+                <h2 class="text-2xl font-bold text-center mb-8">Зургийн цомог</h2>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <article class="bg-white dark:bg-zinc-900 rounded-xl overflow-hidden shadow-sm border border-gray-200 dark:border-zinc-800 flex flex-col">
+                        <img src="../images/photo1.jpg" alt="Хөвсгөл нуур" class="w-full h-56 object-cover">
+                        <div class="p-5 flex-1 flex flex-col">
+                            <h3 class="text-lg font-semibold text-brand mb-2">Хөвсгөл нуур</h3>
+                            <p class="text-sm text-gray-600 dark:text-zinc-400 mb-1">Огноо: 2026.06.15</p>
+                            <p class="text-sm text-gray-600 dark:text-zinc-400">Газар: Хөвсгөл аймаг</p>
+                        </div>
+                    </article>
+
+                    <article class="bg-white dark:bg-zinc-900 rounded-xl overflow-hidden shadow-sm border border-gray-200 dark:border-zinc-800 flex flex-col">
+                        <img src="../images/photo2.jpg" alt="Говь цөл" class="w-full h-56 object-cover">
+                        <div class="p-5 flex-1 flex flex-col">
+                            <h3 class="text-lg font-semibold text-brand mb-2">Говь цөл</h3>
+                            <p class="text-sm text-gray-600 dark:text-zinc-400 mb-1">Огноо: 2026.06.16</p>
+                            <p class="text-sm text-gray-600 dark:text-zinc-400">Газар: Өмнөговь аймаг</p>
+                        </div>
+                    </article>
+
+                    <article class="bg-white dark:bg-zinc-900 rounded-xl overflow-hidden shadow-sm border border-gray-200 dark:border-zinc-800 flex flex-col">
+                        <img src="../images/photo3.jpg" alt="Алтайн уулс" class="w-full h-56 object-cover">
+                        <div class="p-5 flex-1 flex flex-col">
+                            <h3 class="text-lg font-semibold text-brand mb-2">Алтайн уулс</h3>
+                            <p class="text-sm text-gray-600 dark:text-zinc-400 mb-1">Огноо: 2026.06.17</p>
+                            <p class="text-sm text-gray-600 dark:text-zinc-400">Газар: Баян-Өлгий аймаг</p>
+                        </div>
+                    </article>
+
+                    <article class="bg-white dark:bg-zinc-900 rounded-xl overflow-hidden shadow-sm border border-gray-200 dark:border-zinc-800 flex flex-col">
+                        <img src="../images/photo4.jpg" alt="Тэрэлж" class="w-full h-56 object-cover">
+                        <div class="p-5 flex-1 flex flex-col">
+                            <h3 class="text-lg font-semibold text-brand mb-2">Тэрэлж</h3>
+                            <p class="text-sm text-gray-600 dark:text-zinc-400 mb-1">Огноо: 2026.06.18</p>
+                            <p class="text-sm text-gray-600 dark:text-zinc-400">Газар: Улаанбаатар</p>
+                        </div>
+                    </article>
+
+                    <article class="bg-white dark:bg-zinc-900 rounded-xl overflow-hidden shadow-sm border border-gray-200 dark:border-zinc-800 flex flex-col">
+                        <img src="../images/photo5.jpg" alt="Орхоны хүрхрээ" class="w-full h-56 object-cover">
+                        <div class="p-5 flex-1 flex flex-col">
+                            <h3 class="text-lg font-semibold text-brand mb-2">Орхоны хүрхрээ</h3>
+                            <p class="text-sm text-gray-600 dark:text-zinc-400 mb-1">Огноо: 2026.06.19</p>
+                            <p class="text-sm text-gray-600 dark:text-zinc-400">Газар: Өвөрхангай аймаг</p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Video & Map -->
+        <section id="media" class="py-12 px-4 bg-gray-200/60 dark:bg-zinc-900/50">
+            <div class="max-w-6xl mx-auto">
+                <h2 class="text-2xl font-bold text-center mb-8">Богино бичлэг ба Байршил</h2>
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+                    <div class="flex justify-center">
+                        <video controls class="w-full max-w-[600px] rounded-xl shadow">
+                            <source src="../video/sample.mp4" type="video/mp4">
+                            <track src="../video/captions.vtt" kind="captions" srclang="mn" label="Монгол хэл" default>
+                        </video>
+                    </div>
+                    <div class="w-full aspect-video rounded-xl overflow-hidden shadow">
+                        <iframe
+                            src="https://www.google.com/maps?q=Khuvsgul+Lake+Mongolia&output=embed"
+                            class="w-full h-full border-0"
+                            loading="lazy"
+                            title="Хөвсгөл нуурын газрын зураг"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Form Validation -->
+        <section id="feedback" class="py-12 px-4">
+            <div class="max-w-xl mx-auto">
+                <h2 class="text-2xl font-bold text-center mb-6">Зураг илгээх / Сэтгэгдэл</h2>
+                <div id="formSuccess" class="hidden mb-4 p-3 rounded-lg bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-200 text-sm">
+                    Мэдээлэл амжилттай илгээгдлээ!
+                </div>
+                <form id="galleryForm" class="space-y-4" novalidate>
+                    <div>
+                        <label for="twName" class="block text-sm font-medium mb-1">Нэр</label>
+                        <input id="twName" name="name" type="text" required minlength="2" class="w-full px-3.5 py-2 rounded-lg border border-gray-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 focus:outline-none focus:ring-2 focus:ring-brand">
+                        <p data-error-for="twName" class="hidden mt-1 text-xs text-red-600 dark:text-red-400">Нэрээ дор хаяж 2 тэмдэгттэй оруулна уу.</p>
+                    </div>
+
+                    <div>
+                        <label for="twEmail" class="block text-sm font-medium mb-1">Имэйл</label>
+                        <input id="twEmail" name="email" type="email" required class="w-full px-3.5 py-2 rounded-lg border border-gray-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 focus:outline-none focus:ring-2 focus:ring-brand">
+                        <p data-error-for="twEmail" class="hidden mt-1 text-xs text-red-600 dark:text-red-400">Зөв имэйл хаяг оруулна уу.</p>
+                    </div>
+
+                    <div>
+                        <label for="twPlace" class="block text-sm font-medium mb-1">Газрын нэр</label>
+                        <input id="twPlace" name="place" type="text" required class="w-full px-3.5 py-2 rounded-lg border border-gray-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 focus:outline-none focus:ring-2 focus:ring-brand">
+                        <p data-error-for="twPlace" class="hidden mt-1 text-xs text-red-600 dark:text-red-400">Газрын нэрийг оруулна уу.</p>
+                    </div>
+
+                    <div>
+                        <label for="twNote" class="block text-sm font-medium mb-1">Тайлбар</label>
+                        <textarea id="twNote" name="note" rows="3" required class="w-full px-3.5 py-2 rounded-lg border border-gray-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 focus:outline-none focus:ring-2 focus:ring-brand"></textarea>
+                        <p data-error-for="twNote" class="hidden mt-1 text-xs text-red-600 dark:text-red-400">Тайлбар хэсгийг бөглөнө үү.</p>
+                    </div>
+
+                    <button type="submit" class="px-5 py-2.5 rounded-lg bg-brand text-white font-medium hover:opacity-90 transition cursor-pointer">
+                        Илгээх
+                    </button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer class="py-6 px-4 border-t border-gray-200 dark:border-zinc-800 text-center text-sm text-gray-500 dark:text-zinc-400">
+        <p>© 2026 Photo Gallery | Монгол орны үзэсгэлэнт байгаль</p>
+    </footer>
+
+    <script>
+        const htmlEl = document.documentElement;
+        const themeToggle = document.getElementById("themeToggle");
+
+        function applyTheme(theme) {
+            htmlEl.classList.toggle("dark", theme === "dark");
+            localStorage.setItem("tw-theme", theme);
+            themeToggle.textContent = theme === "dark" ? "☀️ Light mode" : "🌙 Dark mode";
+        }
+
+        const savedTheme = localStorage.getItem("tw-theme") || "light";
+        applyTheme(savedTheme);
+
+        themeToggle.addEventListener("click", () => {
+            const nextTheme = htmlEl.classList.contains("dark") ? "light" : "dark";
+            applyTheme(nextTheme);
+        });
+
+        const form = document.getElementById("galleryForm");
+        const successBox = document.getElementById("formSuccess");
+
+        form.addEventListener("submit", (event) => {
+            event.preventDefault();
+            let allValid = true;
+
+            form.querySelectorAll("input, textarea").forEach((field) => {
+                const errEl = form.querySelector(`[data-error-for="${field.id}"]`);
+                const valid = field.checkValidity();
+                if (!valid) {
+                    allValid = false;
+                    field.classList.add("border-red-500");
+                    errEl?.classList.remove("hidden");
+                } else {
+                    field.classList.remove("border-red-500");
+                    errEl?.classList.add("hidden");
+                }
+            });
+
+            if (allValid) {
+                successBox.classList.remove("hidden");
+                form.reset();
+            } else {
+                successBox.classList.add("hidden");
+            }
+        });
+    </script>
+</body>
+</html>

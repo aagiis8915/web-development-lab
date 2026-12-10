@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="mn" data-bs-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Монгол орны үзэсгэлэнт газруудын зургийн цомог — Bootstrap">
+    <title>Монгол орны зургийн цомог (Bootstrap)</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --brand-color: #e63946;
+            --brand-hover: #c82333;
+        }
+
+        [data-bs-theme="dark"] {
+            --brand-color: #ff5a67;
+            --brand-hover: #e04350;
+        }
+
+        .btn-brand {
+            --bs-btn-bg: var(--brand-color);
+            --bs-btn-border-color: var(--brand-color);
+            --bs-btn-hover-bg: var(--brand-hover);
+            --bs-btn-hover-border-color: var(--brand-hover);
+            --bs-btn-active-bg: var(--brand-hover);
+            --bs-btn-active-border-color: var(--brand-hover);
+            --bs-btn-color: #ffffff;
+            --bs-btn-hover-color: #ffffff;
+        }
+
+        .gallery-img {
+            height: 230px;
+            object-fit: cover;
+        }
+    </style>
+</head>
+<body class="d-flex flex-column min-vh-100">
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg border-bottom sticky-top bg-body">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center gap-2 fw-bold" href="#">
+                <svg width="32" height="32" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-label="Gallery logo" role="img">
+                    <rect x="5" y="5" width="90" height="90" rx="18" fill="#e63946"/>
+                    <circle cx="70" cy="30" r="10" fill="#fff"/>
+                    <path d="M15 75 L40 40 L58 62 L70 48 L90 75 Z" fill="#fff"/>
+                </svg>
+                <span>PHOTO GALLERY</span>
+            </a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Цэс нээх">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="mainNav">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item"><a class="nav-link active" href="#gallery">Цомог</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#media">Бичлэг &amp; Газрын зураг</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#feedback">Сэтгэгдэл</a></li>
+                </ul>
+
+                <div class="d-flex align-items-center gap-2">
+                    <button id="themeToggle" type="button" class="btn btn-brand btn-sm" aria-label="Dark mode солих">
+                        🌙 Dark mode
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main -->
+    <main class="flex-grow-1">
+        <section class="py-5 text-center border-bottom">
+            <div class="container">
+                <h1 class="fw-bold mb-3">Монгол орны үзэсгэлэнт байгаль</h1>
+                <p class="text-body-secondary mb-4">Монгол орны гайхамшигт газруудын гэрэл зургийн цомог</p>
+                <a href="#gallery" class="btn btn-brand">Зургууд үзэх</a>
+            </div>
+        </section>
+
+        <!-- 3 баганатай Card Grid -->
+        <section id="gallery" class="py-5">
+            <div class="container">
+                <h2 class="text-center mb-4">Зургийн цомог</h2>
+
+                <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+                    <div class="col">
+                        <article class="card h-100 shadow-sm">
+                            <img src="../images/photo1.jpg" class="card-img-top gallery-img" alt="Хөвсгөл нуур">
+                            <div class="card-body d-flex flex-column">
+                                <h3 class="card-title h5">Хөвсгөл нуур</h3>
+                                <p class="card-text text-body-secondary mb-1">Огноо: 2026.06.15</p>
+                                <p class="card-text text-body-secondary">Газар: Хөвсгөл аймаг</p>
+                            </div>
+                        </article>
+                    </div>
+
+                    <div class="col">
+                        <article class="card h-100 shadow-sm">
+                            <img src="../images/photo2.jpg" class="card-img-top gallery-img" alt="Говь цөл">
+                            <div class="card-body d-flex flex-column">
+                                <h3 class="card-title h5">Говь цөл</h3>
+                                <p class="card-text text-body-secondary mb-1">Огноо: 2026.06.16</p>
+                                <p class="card-text text-body-secondary">Газар: Өмнөговь аймаг</p>
+                            </div>
+                        </article>
+                    </div>
+
+                    <div class="col">
+                        <article class="card h-100 shadow-sm">
+                            <img src="../images/photo3.jpg" class="card-img-top gallery-img" alt="Алтайн уулс">
+                            <div class="card-body d-flex flex-column">
+                                <h3 class="card-title h5">Алтайн уулс</h3>
+                                <p class="card-text text-body-secondary mb-1">Огноо: 2026.06.17</p>
+                                <p class="card-text text-body-secondary">Газар: Баян-Өлгий аймаг</p>
+                            </div>
+                        </article>
+                    </div>
+
+                    <div class="col">
+                        <article class="card h-100 shadow-sm">
+                            <img src="../images/photo4.jpg" class="card-img-top gallery-img" alt="Тэрэлж">
+                            <div class="card-body d-flex flex-column">
+                                <h3 class="card-title h5">Тэрэлж</h3>
+                                <p class="card-text text-body-secondary mb-1">Огноо: 2026.06.18</p>
+                                <p class="card-text text-body-secondary">Газар: Улаанбаатар</p>
+                            </div>
+                        </article>
+                    </div>
+
+                    <div class="col">
+                        <article class="card h-100 shadow-sm">
+                            <img src="../images/photo5.jpg" class="card-img-top gallery-img" alt="Орхоны хүрхрээ">
+                            <div class="card-body d-flex flex-column">
+                                <h3 class="card-title h5">Орхоны хүрхрээ</h3>
+                                <p class="card-text text-body-secondary mb-1">Огноо: 2026.06.19</p>
+                                <p class="card-text text-body-secondary">Газар: Өвөрхангай аймаг</p>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Video & Map -->
+        <section id="media" class="py-5 bg-body-tertiary">
+            <div class="container">
+                <h2 class="text-center mb-4">Богино бичлэг ба Байршил</h2>
+                <div class="row g-4 align-items-center">
+                    <div class="col-lg-6 text-center">
+                        <video controls class="w-100 rounded shadow-sm" style="max-width: 600px;">
+                            <source src="../video/sample.mp4" type="video/mp4">
+                            <track src="../video/captions.vtt" kind="captions" srclang="mn" label="Монгол хэл" default>
+                        </video>
+                    </div>
+                    <div class="col-lg-6">
+                        <div class="ratio ratio-16x9 rounded overflow-hidden shadow-sm">
+                            <iframe
+                                src="https://www.google.com/maps?q=Khuvsgul+Lake+Mongolia&output=embed"
+                                style="border:0"
+                                loading="lazy"
+                                title="Хөвсгөл нуурын газрын зураг"
+                                allowfullscreen>
+                            </iframe>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Form Validation -->
+        <section id="feedback" class="py-5">
+            <div class="container" style="max-width: 640px;">
+                <h2 class="text-center mb-4">Зураг илгээх / Сэтгэгдэл</h2>
+                <div id="formSuccess" class="alert alert-success d-none" role="alert">
+                    Мэдээлэл амжилттай илгээгдлээ!
+                </div>
+                <form class="needs-validation" novalidate>
+                    <div class="mb-3">
+                        <label for="userName" class="form-label">Нэр</label>
+                        <input type="text" class="form-control" id="userName" required minlength="2">
+                        <div class="invalid-feedback">Нэрээ дор хаяж 2 тэмдэгттэй оруулна уу.</div>
+                    </div>
+                    <div class="mb-3">
+                        <label for="userEmail" class="form-label">Имэйл</label>
+                        <input type="email" class="form-control" id="userEmail" required>
+                        <div class="invalid-feedback">Зөв имэйл хаяг оруулна уу.</div>
+                    </div>
+                    <div class="mb-3">
+                        <label for="placeName" class="form-label">Газрын нэр</label>
+                        <input type="text" class="form-control" id="placeName" required>
+                        <div class="invalid-feedback">Газрын нэрийг оруулна уу.</div>
+                    </div>
+                    <div class="mb-3">
+                        <label for="noteText" class="form-label">Тайлбар</label>
+                        <textarea class="form-control" id="noteText" rows="3" required></textarea>
+                        <div class="invalid-feedback">Тайлбар хэсгийг бөглөнө үү.</div>
+                    </div>
+                    <button type="submit" class="btn btn-brand">Илгээх</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer class="py-4 border-top text-center text-body-secondary">
+        <div class="container">
+            <p class="mb-0">© 2026 Photo Gallery | Монгол орны үзэсгэлэнт байгаль</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        const htmlEl = document.documentElement;
+        const themeToggle = document.getElementById("themeToggle");
+
+        function applyTheme(theme) {
+            htmlEl.setAttribute("data-bs-theme", theme);
+            localStorage.setItem("bs-theme", theme);
+            themeToggle.textContent = theme === "dark" ? "☀️ Light mode" : "🌙 Dark mode";
+        }
+
+        const savedTheme = localStorage.getItem("bs-theme") || "light";
+        applyTheme(savedTheme);
+
+        themeToggle.addEventListener("click", () => {
+            const nextTheme = htmlEl.getAttribute("data-bs-theme") === "dark" ? "light" : "dark";
+            applyTheme(nextTheme);
+        });
+
+        (() => {
+            const forms = document.querySelectorAll(".needs-validation");
+            const successBox = document.getElementById("formSuccess");
+            forms.forEach((form) => {
+                form.addEventListener("submit", (event) => {
+                    event.preventDefault();
+                    event.stopPropagation();
+                    if (form.checkValidity()) {
+                        successBox.classList.remove("d-none");
+                        form.reset();
+                        form.classList.remove("was-validated");
+                    } else {
+                        successBox.classList.add("d-none");
+                        form.classList.add("was-validated");
+                    }
+                });
+            });
+        })();
+    </script>
+</body>
+</html>

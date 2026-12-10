@@ -1,0 +1,47 @@
+// 1. Өнгөний токенууд
+$color-primary: #000000;
+$color-white: #ffffff;
+$color-bg-light: #f4f4f4;
+$color-surface-light: #ffffff;
+$color-text-light: #222222;
+$color-muted-light: #777777;
+$color-spinner-track: #cccccc;
+
+$color-bg-dark: #151515;
+$color-surface-dark: #242424;
+$color-text-dark: #ffffff;
+$color-muted-dark: #bbbbbb;
+
+// 2. Радиус, shadow, transition
+$radius-base: 12px;
+$radius-round: 50%;
+$transition-base: 0.4s ease;
+$shadow-light: 0 5px 18px rgba(0, 0, 0, 0.12);
+$shadow-dark: 0 5px 18px rgba(0, 0, 0, 0.4);
+
+// 3. Breakpoint-ууд
+$breakpoints: (
+  "sm": 500px,
+  "md": 800px
+);
+
+// 4. CSS Custom Properties (:root болон Dark mode)
+:root {
+  --primary: #{$color-primary};
+  --background: #{$color-bg-light};
+  --surface: #{$color-surface-light};
+  --text: #{$color-text-light};
+  --muted: #{$color-muted-light};
+
+  --radius: #{$radius-base};
+  --transition: #{$transition-base};
+  --shadow: #{$shadow-light};
+}
+
+body.dark-mode {
+  --background: #{$color-bg-dark};
+  --surface: #{$color-surface-dark};
+  --text: #{$color-text-dark};
+  --muted: #{$color-muted-dark};
+  --shadow: #{$shadow-dark};
+}

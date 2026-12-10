@@ -1,0 +1,33 @@
+@use "sass:math";
+@use "sass:color";
+
+$base-font-size: 16px !default;
+
+@function rem($px, $base: $base-font-size) {
+  $px-val: if(math.is-unitless($px), $px * 1px, $px);
+  $base-val: if(math.is-unitless($base), $base * 1px, $base);
+
+  @if math.unit($px-val) != "px" or math.unit($base-val) != "px" {
+    @error "rem() функц зөвхөн px эсвэл нэгжгүй тоо хүлээн авна.";
+  }
+
+  @return math.div($px-val, $base-val) * 1rem;
+}
+
+@function contrast($bg-color, $light: #ffffff, $dark: #000000) {
+  @if type-of($bg-color) != "color" {
+    @error "contrast() функц зөвхөн өнгөний утга хүлээн авна.";
+  }
+
+  $r: math.div(color.channel($bg-color, "red", $space: rgb), 255);
+  $g: math.div(color.channel($bg-color, "green", $space: rgb), 255);
+  $b: math.div(color.channel($bg-color, "blue", $space: rgb), 255);
+
+  $luminance: (0.2126 * $r) + (0.7152 * $g) + (0.0722 * $b);
+
+  @if $luminance > 0.45 {
+    @return $dark;
+  } @else {
+    @return $light;
+  }
+}
